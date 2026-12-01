@@ -17,7 +17,8 @@ class MDWatcher:
         self.observer = Observer()
         
         handler = PatternMatchingEventHandler(
-            patterns=["*.md"],
+            # "**/*.md": watchdog 7 matches "*.md" only at the top of the folder
+            patterns=["*.md", "**/*.md"],
             ignore_directories=True
         )
         
